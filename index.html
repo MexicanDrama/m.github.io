@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VelaDrama - Trending Stories, Viral News & Entertainment</title>
-    <meta name="description" content="VelaDrama brings you the latest trending stories, viral news, entertainment buzz, tech tips, and lifestyle updates every day.">
+    <meta name="description" content="VelaDrama brings you the latest trending stories, viral news, sports updates, entertainment buzz, and lifestyle guides every day.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://veladrama.online/">
 
-    <!-- Open Graph / Social Media -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="VelaDrama">
     <meta property="og:title" content="VelaDrama - Trending Stories, Viral News & Entertainment">
-    <meta property="og:description" content="Discover the hottest viral stories, entertainment updates, and trending topics on VelaDrama.">
+    <meta property="og:description" content="Discover the hottest viral stories, sports updates, and trending topics on VelaDrama.">
     <meta property="og:url" content="https://veladrama.online/">
 
     <!-- Schema.org JSON-LD -->
@@ -29,6 +29,10 @@
       }
     }
     </script>
+
+    <!-- Popunder & SocialBar (Immediate Execution) -->
+    <script src="https://pl30444668.profitableratecpmnetwork.com/30/e5/d3/30e5d39b37e52b81a0fcf1af222ff782.js"></script>
+    <script src="https://pl30552555.profitableratecpmnetwork.com/26/4c/f1/264cf14ec5c6059ec4afae53bf2a01f5.js"></script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,11 +53,7 @@
             --radius: 14px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -62,14 +62,8 @@
             line-height: 1.6;
         }
 
-        h1, h2, h3, h4, .brand-logo {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        h1, h2, h3, h4, .brand-logo { font-family: 'Plus Jakarta Sans', sans-serif; }
+        a { text-decoration: none; color: inherit; }
 
         .container {
             max-width: 1220px;
@@ -79,8 +73,7 @@
 
         /* Header */
         header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
+            background: #fff;
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -112,7 +105,6 @@
             border-radius: 6px;
             font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
@@ -130,9 +122,7 @@
             cursor: pointer;
         }
 
-        .nav-menu a:hover, .nav-menu a.active {
-            color: var(--primary);
-        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); }
 
         .search-box {
             position: relative;
@@ -147,13 +137,11 @@
             font-size: 0.88rem;
             background: #f1f5f9;
             outline: none;
-            transition: all 0.2s;
         }
 
         .search-box input:focus {
             background: #fff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
         }
 
         .search-icon {
@@ -198,14 +186,22 @@
             color: #f1f5f9;
         }
 
-        .ticker-link:hover {
-            text-decoration: underline;
+        .ticker-link:hover { text-decoration: underline; }
+
+        /* Ad Unit */
+        .ad-unit {
+            margin: 18px auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            overflow-x: auto;
         }
 
         /* Hero Section */
-        .hero {
-            padding: 28px 0 10px;
-        }
+        .hero { padding: 20px 0 10px; }
 
         .hero-grid {
             display: grid;
@@ -221,7 +217,6 @@
             display: flex;
             align-items: flex-end;
             background: var(--dark);
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
 
         .hero-feature img {
@@ -233,9 +228,7 @@
             transition: transform 0.45s ease;
         }
 
-        .hero-feature:hover img {
-            transform: scale(1.04);
-        }
+        .hero-feature:hover img { transform: scale(1.04); }
 
         .hero-content {
             position: relative;
@@ -256,7 +249,6 @@
             border-radius: 50px;
             margin-bottom: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
         }
 
         .hero-content h1 {
@@ -265,16 +257,13 @@
             margin-bottom: 10px;
         }
 
-        .hero-content h1 a:hover {
-            color: #fda4af;
-        }
+        .hero-content h1 a:hover { color: #fda4af; }
 
         .meta {
             font-size: 0.84rem;
             color: #cbd5e1;
             display: flex;
             gap: 12px;
-            align-items: center;
         }
 
         /* Side Hero Stack */
@@ -298,7 +287,6 @@
         .stack-card:hover {
             border-color: var(--primary);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
         }
 
         .stack-card img {
@@ -324,28 +312,11 @@
             margin-bottom: 6px;
         }
 
-        .stack-card h3 a:hover {
-            color: var(--primary);
-        }
+        .stack-card h3 a:hover { color: var(--primary); }
 
         .time-stamp {
             font-size: 0.78rem;
             color: var(--text-muted);
-        }
-
-        /* Ad Container */
-        .ad-wrapper {
-            margin: 26px 0;
-            text-align: center;
-        }
-
-        .ad-box {
-            background: #f1f5f9;
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-            padding: 18px;
-            color: var(--text-muted);
-            font-size: 0.82rem;
         }
 
         /* Filter Tabs */
@@ -365,7 +336,6 @@
             font-weight: 600;
             color: var(--dark-soft);
             cursor: pointer;
-            transition: all 0.2s;
         }
 
         .filter-btn:hover, .filter-btn.active {
@@ -379,6 +349,7 @@
             display: grid;
             grid-template-columns: 2.15fr 1fr;
             gap: 32px;
+            margin-top: 24px;
             margin-bottom: 64px;
         }
 
@@ -446,9 +417,7 @@
             margin: 6px 0 10px;
         }
 
-        .post-title a:hover {
-            color: var(--primary);
-        }
+        .post-title a:hover { color: var(--primary); }
 
         .post-desc {
             font-size: 0.9rem;
@@ -481,10 +450,7 @@
             margin-bottom: 24px;
         }
 
-        .rank-list {
-            display: flex;
-            flex-direction: column;
-        }
+        .rank-list { display: flex; flex-direction: column; }
 
         .rank-item {
             display: flex;
@@ -494,10 +460,7 @@
             align-items: flex-start;
         }
 
-        .rank-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+        .rank-item:last-child { border-bottom: none; padding-bottom: 0; }
 
         .rank-number {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -508,9 +471,7 @@
             min-width: 28px;
         }
 
-        .rank-item:hover .rank-number {
-            color: var(--primary);
-        }
+        .rank-item:hover .rank-number { color: var(--primary); }
 
         .rank-item h4 {
             font-size: 0.95rem;
@@ -518,9 +479,7 @@
             margin-bottom: 4px;
         }
 
-        .rank-item h4 a:hover {
-            color: var(--primary);
-        }
+        .rank-item h4 a:hover { color: var(--primary); }
 
         /* Footer */
         footer {
@@ -552,18 +511,9 @@
             margin-bottom: 16px;
         }
 
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col li {
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-
-        .footer-col a:hover {
-            color: #fff;
-        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; font-size: 0.9rem; }
+        .footer-col a:hover { color: #fff; }
 
         .footer-bottom {
             border-top: 1px solid #1e293b;
@@ -572,32 +522,17 @@
             font-size: 0.85rem;
         }
 
-        /* Responsive */
         @media (max-width: 960px) {
-            .hero-grid, .main-grid, .footer-top {
-                grid-template-columns: 1fr;
-            }
-            .nav-menu {
-                display: none;
-            }
-            .search-box {
-                width: 190px;
-            }
+            .hero-grid, .main-grid, .footer-top { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .search-box { width: 190px; }
         }
 
         @media (max-width: 640px) {
-            .posts-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-feature {
-                height: 360px;
-            }
-            .hero-content {
-                padding: 22px;
-            }
-            .hero-content h1 {
-                font-size: 1.45rem;
-            }
+            .posts-grid { grid-template-columns: 1fr; }
+            .hero-feature { height: 360px; }
+            .hero-content { padding: 22px; }
+            .hero-content h1 { font-size: 1.45rem; }
         }
     </style>
 </head>
@@ -613,10 +548,10 @@
 
             <ul class="nav-menu">
                 <li><a class="active" data-filter="all">Home</a></li>
-                <li><a data-filter="viral">Viral</a></li>
+                <li><a data-filter="sports">Sports & News</a></li>
                 <li><a data-filter="entertainment">Entertainment</a></li>
-                <li><a data-filter="tech">Tech & AI</a></li>
-                <li><a data-filter="lifestyle">Lifestyle</a></li>
+                <li><a data-filter="viral">Viral</a></li>
+                <li><a data-filter="health">Health & Lifestyle</a></li>
             </ul>
 
             <div class="search-box">
@@ -630,7 +565,29 @@
     <div class="ticker-wrap">
         <div class="container ticker-inner">
             <span class="ticker-tag">🔥 Trending Now</span>
-            <a href="#latest" class="ticker-link">The Viral Story Breaking the Internet Today — Full Breakdown & Reactions →</a>
+            <a href="https://veladrama.online/manchester-city-financial-rules-breach/" class="ticker-link">Manchester City Financial Rules Breach: Latest Hearing Updates & Potential Sanctions Explained →</a>
+        </div>
+    </div>
+
+    <!-- TOP AD 1: Native Banner -->
+    <div class="container">
+        <div class="ad-unit">
+            <script data-cfasync="false" src="https://pl30444669.profitableratecpmnetwork.com/dc00043c3468ebc14bef0fd0e8f14269/invoke.js"></script>
+            <div id="container-dc00043c3468ebc14bef0fd0e8f14269"></div>
+        </div>
+
+        <!-- TOP AD 2: Banner 728x90 -->
+        <div class="ad-unit">
+            <script>
+              atOptions = {
+                'key' : 'f4845a01303cac083c3800603762b0c8',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script src="https://www.highrevenueformat.com/f4845a01303cac083c3800603762b0c8/invoke.js"></script>
         </div>
     </div>
 
@@ -638,18 +595,18 @@
     <section class="hero">
         <div class="container">
             <div class="hero-grid">
-                <!-- Main Hero Card -->
+                <!-- Main Hero Card Linked to Article -->
                 <article class="hero-feature">
-                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1100&q=80" alt="Trending News">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80" alt="Manchester City Premier League">
                     <div class="hero-content">
-                        <span class="pill">Editor's Pick</span>
-                        <h1><a href="#">Inside the Viral Trend Reshaping Entertainment & Social Media in 2026</a></h1>
+                        <span class="pill">Breaking Sports</span>
+                        <h1><a href="https://veladrama.online/manchester-city-financial-rules-breach/">Manchester City Financial Rules Breach: Latest Hearing Updates & Potential Sanctions</a></h1>
                         <div class="meta">
-                            <span>By VelaDrama Desk</span>
+                            <span>By VelaDrama Sports Desk</span>
                             <span>•</span>
                             <span>Nov 27, 2026</span>
                             <span>•</span>
-                            <span>5 min read</span>
+                            <span>4 min read</span>
                         </div>
                     </div>
                 </article>
@@ -657,38 +614,31 @@
                 <!-- Right Side Stack -->
                 <div class="hero-stack">
                     <article class="stack-card">
-                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=320&q=80" alt="Drama & TV">
+                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=320&q=80" alt="Gladiators UK">
                         <div>
                             <span class="cat-label">Entertainment</span>
-                            <h3><a href="#">Fans Spot Hidden Detail in Latest Finale That Nobody Noticed at First</a></h3>
+                            <h3><a href="https://veladrama.online/">Gladiators UK Return: Latest Cast Updates & Broadcast Schedule</a></h3>
                             <span class="time-stamp">2 hours ago</span>
                         </div>
                     </article>
 
                     <article class="stack-card">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&q=80" alt="Tech">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=320&q=80" alt="Viral Trend">
                         <div>
-                            <span class="cat-label">Tech & AI</span>
-                            <h3><a href="#">5 Hidden Phone Settings That Instantly Boost Speed and Battery Life</a></h3>
-                            <span class="time-stamp">4 hours ago</span>
+                            <span class="cat-label">Viral</span>
+                            <h3><a href="https://veladrama.online/">Mel Giedroyc Lost Jacket Story Goes Viral Across Social Media</a></h3>
+                            <span class="time-stamp">3 hours ago</span>
                         </div>
                     </article>
 
                     <article class="stack-card">
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=320&q=80" alt="Smart Living">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=320&q=80" alt="NHS Flu">
                         <div>
-                            <span class="cat-label">Lifestyle</span>
-                            <h3><a href="#">Why Smart Travelers Never Book Flights Without Checking This Trick First</a></h3>
-                            <span class="time-stamp">6 hours ago</span>
+                            <span class="cat-label">Health & Lifestyle</span>
+                            <h3><a href="https://veladrama.online/">NHS Flu Cases Rise Early: Key Symptoms & Prevention Advice</a></h3>
+                            <span class="time-stamp">4 hours ago</span>
                         </div>
                     </article>
-                </div>
-            </div>
-
-            <!-- Top Ad Slot -->
-            <div class="ad-wrapper">
-                <div class="ad-box">
-                    Advertisement Space — Top Leaderboard (728x90 / Responsive)
                 </div>
             </div>
         </div>
@@ -704,65 +654,87 @@
             <!-- Category Filter Buttons -->
             <div class="filter-bar">
                 <button class="filter-btn active" data-filter="all">All Stories</button>
-                <button class="filter-btn" data-filter="viral">Viral</button>
+                <button class="filter-btn" data-filter="sports">Sports & News</button>
                 <button class="filter-btn" data-filter="entertainment">Entertainment</button>
-                <button class="filter-btn" data-filter="tech">Tech & AI</button>
-                <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+                <button class="filter-btn" data-filter="viral">Viral</button>
+                <button class="filter-btn" data-filter="health">Health & Lifestyle</button>
             </div>
 
             <!-- Articles Grid -->
             <div class="posts-grid" id="postsGrid">
-                <article class="post-card" data-category="viral">
-                    <img class="post-thumb" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=650&q=80" alt="Viral Trend">
+                <article class="post-card" data-category="sports">
+                    <a href="https://veladrama.online/manchester-city-financial-rules-breach/">
+                        <img class="post-thumb" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=650&q=80" alt="Manchester City Financial Rules Breach">
+                    </a>
                     <div class="post-body">
-                        <span class="cat-label">Viral</span>
-                        <h3 class="post-title"><a href="#">This 30-Second Morning Habit Is Taking Over Social Media — Does It Work?</a></h3>
-                        <p class="post-desc">Millions are trying this simple daily routine, and experts finally reveal what actually happens.</p>
+                        <span class="cat-label">Sports & News</span>
+                        <h3 class="post-title"><a href="https://veladrama.online/manchester-city-financial-rules-breach/">Manchester City Financial Rules Breach: Latest Hearing Updates & Potential Sanctions</a></h3>
+                        <p class="post-desc">Full breakdown of the Premier League financial charges against Manchester City, timeline, and potential outcomes.</p>
                         <div class="post-footer">
                             <span>Nov 27, 2026</span>
-                            <a href="#" class="read-more">Read Story →</a>
+                            <a href="https://veladrama.online/manchester-city-financial-rules-breach/" class="read-more">Read Story →</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="post-card" data-category="entertainment">
-                    <img class="post-thumb" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=650&q=80" alt="Streaming">
+                    <a href="https://veladrama.online/">
+                        <img class="post-thumb" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=650&q=80" alt="Gladiators UK">
+                    </a>
                     <div class="post-body">
                         <span class="cat-label">Entertainment</span>
-                        <h3 class="post-title"><a href="#">Top 8 Must-Watch Series & Movies Breaking Streaming Records This Week</a></h3>
-                        <p class="post-desc">From gripping drama twists to viral documentaries, here is what everyone is watching right now.</p>
+                        <h3 class="post-title"><a href="https://veladrama.online/">Gladiators UK New Season: Contenders, Events & Broadcast Details</a></h3>
+                        <p class="post-desc">Everything fans need to know ahead of the upcoming episodes as Gladiators dominates UK search trends.</p>
                         <div class="post-footer">
                             <span>Nov 27, 2026</span>
-                            <a href="#" class="read-more">Read Story →</a>
+                            <a href="https://veladrama.online/" class="read-more">Read Story →</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="post-card" data-category="tech">
-                    <img class="post-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=650&q=80" alt="AI Tools">
+                <article class="post-card" data-category="viral">
+                    <a href="https://veladrama.online/">
+                        <img class="post-thumb" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=650&q=80" alt="Mel Giedroyc">
+                    </a>
                     <div class="post-body">
-                        <span class="cat-label">Tech & AI</span>
-                        <h3 class="post-title"><a href="#">7 Free AI Tools That Save Hours of Everyday Work Without Any Subscription</a></h3>
-                        <p class="post-desc">Discover practical, browser-based AI tools that automate writing, design, and research in seconds.</p>
+                        <span class="cat-label">Viral</span>
+                        <h3 class="post-title"><a href="https://veladrama.online/">Mel Giedroyc Lost Jacket Found: How a Wholesome Story Captivated Fans</a></h3>
+                        <p class="post-desc">Social media users are sharing their reactions after Mel Giedroyc's missing jacket turned up in an unexpected way.</p>
                         <div class="post-footer">
-                            <span>Nov 26, 2026</span>
-                            <a href="#" class="read-more">Read Story →</a>
+                            <span>Nov 27, 2026</span>
+                            <a href="https://veladrama.online/" class="read-more">Read Story →</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="post-card" data-category="lifestyle">
-                    <img class="post-thumb" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=650&q=80" alt="Smart Money">
+                <article class="post-card" data-category="health">
+                    <a href="https://veladrama.online/">
+                        <img class="post-thumb" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=650&q=80" alt="NHS Flu Cases">
+                    </a>
                     <div class="post-body">
-                        <span class="cat-label">Lifestyle</span>
-                        <h3 class="post-title"><a href="#">10 Everyday Subscriptions People Forget to Cancel That Drain Hundreds</a></h3>
-                        <p class="post-desc">A 3-minute check on your phone could immediately save you money before the new month starts.</p>
+                        <span class="cat-label">Health & Lifestyle</span>
+                        <h3 class="post-title"><a href="https://veladrama.online/">NHS Flu Cases Surge Across the UK: What Health Officials Recommend</a></h3>
+                        <p class="post-desc">Key symptoms to watch out for and practical steps recommended by UK health services this winter.</p>
                         <div class="post-footer">
-                            <span>Nov 26, 2026</span>
-                            <a href="#" class="read-more">Read Story →</a>
+                            <span>Nov 27, 2026</span>
+                            <a href="https://veladrama.online/" class="read-more">Read Story →</a>
                         </div>
                     </div>
                 </article>
+            </div>
+
+            <!-- BOTTOM AD: Banner 300x250 -->
+            <div class="ad-unit" style="margin-top: 32px;">
+                <script>
+                  atOptions = {
+                    'key' : 'bea96c64215be8e7fe4100009646fee7',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                  };
+                </script>
+                <script src="https://www.highrevenueformat.com/bea96c64215be8e7fe4100009646fee7/invoke.js"></script>
             </div>
         </div>
 
@@ -776,37 +748,32 @@
                     <div class="rank-item">
                         <span class="rank-number">01</span>
                         <div>
-                            <h4><a href="#">What Happens to Your Body When You Walk 10,000 Steps Every Day</a></h4>
-                            <span class="time-stamp">18.4K reads</span>
+                            <h4><a href="https://veladrama.online/manchester-city-financial-rules-breach/">Manchester City Financial Rules Breach: Latest Hearing Updates</a></h4>
+                            <span class="time-stamp">24.8K reads</span>
                         </div>
                     </div>
                     <div class="rank-item">
                         <span class="rank-number">02</span>
                         <div>
-                            <h4><a href="#">The Optical Illusion Photo Dividing the Entire Internet Today</a></h4>
-                            <span class="time-stamp">14.1K reads</span>
+                            <h4><a href="https://veladrama.online/">Gladiators UK Return: Full Lineup & Episode Schedule</a></h4>
+                            <span class="time-stamp">19.2K reads</span>
                         </div>
                     </div>
                     <div class="rank-item">
                         <span class="rank-number">03</span>
                         <div>
-                            <h4><a href="#">Why Vintage Digital Cameras Are Back in High Demand</a></h4>
-                            <span class="time-stamp">11.9K reads</span>
+                            <h4><a href="https://veladrama.online/">Nicole Scherzinger & Thom Evans Latest Headline Updates</a></h4>
+                            <span class="time-stamp">15.6K reads</span>
                         </div>
                     </div>
                     <div class="rank-item">
                         <span class="rank-number">04</span>
                         <div>
-                            <h4><a href="#">8 Underrated Travel Spots Going Viral for Budget Travelers</a></h4>
-                            <span class="time-stamp">9.7K reads</span>
+                            <h4><a href="https://veladrama.online/">Qatar Grand Prix Schedule & Qualifying Preview</a></h4>
+                            <span class="time-stamp">12.4K reads</span>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Sidebar Ad Slot -->
-            <div class="ad-box" style="min-height: 260px; display: flex; align-items: center; justify-content: center;">
-                Sidebar Ad (300x250)
             </div>
         </aside>
     </main>
@@ -819,24 +786,24 @@
                     <a href="https://veladrama.online/" class="footer-brand">
                         VELA<span style="color: var(--primary);">DRAMA</span>
                     </a>
-                    <p style="font-size: 0.9rem; max-width: 380px;">Your daily destination for trending stories, viral entertainment, tech insights, and smart lifestyle guides.</p>
+                    <p style="font-size: 0.9rem; max-width: 380px;">Your daily destination for trending stories, breaking sports updates, viral entertainment, and lifestyle guides.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Sections</h4>
                     <ul>
-                        <li><a href="#latest">Trending News</a></li>
-                        <li><a href="#latest">Viral Stories</a></li>
-                        <li><a href="#latest">Entertainment</a></li>
-                        <li><a href="#latest">Tech & AI</a></li>
+                        <li><a href="https://veladrama.online/">Home</a></li>
+                        <li><a href="https://veladrama.online/manchester-city-financial-rules-breach/">Premier League News</a></li>
+                        <li><a href="https://veladrama.online/">Viral Stories</a></li>
+                        <li><a href="https://veladrama.online/">Entertainment</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Information</h4>
                     <ul>
-                        <li><a href="#">About VelaDrama</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Use</a></li>
-                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="https://veladrama.online/">About VelaDrama</a></li>
+                        <li><a href="https://veladrama.online/">Privacy Policy</a></li>
+                        <li><a href="https://veladrama.online/">Terms of Use</a></li>
+                        <li><a href="https://veladrama.online/">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
