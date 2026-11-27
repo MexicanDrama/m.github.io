@@ -3,25 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go3News - Trending Stories, Viral News & Entertainment</title>
-    <meta name="description" content="Discover the latest trending news, viral stories, celebrity updates, tech breakthroughs, and lifestyle hacks on Go3News.">
-    <link rel="canonical" href="https://go3news.com/">
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <title>VelaDrama - Trending Stories, Viral News & Entertainment</title>
+    <meta name="description" content="VelaDrama brings you the latest trending stories, viral news, entertainment buzz, tech tips, and lifestyle updates every day.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://veladrama.online/">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VelaDrama">
+    <meta property="og:title" content="VelaDrama - Trending Stories, Viral News & Entertainment">
+    <meta property="og:description" content="Discover the hottest viral stories, entertainment updates, and trending topics on VelaDrama.">
+    <meta property="og:url" content="https://veladrama.online/">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "VelaDrama",
+      "url": "https://veladrama.online/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://veladrama.online/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #e11d48; /* لون أحمر ترند جذاب */
-            --primary-dark: #be123c;
+            --primary: #e11d48;
+            --primary-hover: #be123c;
             --dark: #0f172a;
-            --text-main: #1e293b;
+            --dark-soft: #1e293b;
+            --text-main: #0f172a;
             --text-muted: #64748b;
             --bg-body: #f8fafc;
             --bg-card: #ffffff;
             --border: #e2e8f0;
+            --radius: 14px;
         }
 
         * {
@@ -37,7 +62,7 @@
             line-height: 1.6;
         }
 
-        h1, h2, h3, .logo {
+        h1, h2, h3, h4, .brand-logo {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
@@ -46,389 +71,532 @@
             color: inherit;
         }
 
-        /* Header & Navigation */
-        header {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        }
-
         .container {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        .nav-wrapper {
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 72px;
+            gap: 20px;
         }
 
-        .logo {
+        .brand-logo {
             font-size: 1.75rem;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
             color: var(--dark);
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 8px;
         }
 
-        .logo span {
-            color: var(--primary);
+        .brand-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
-        .nav-links {
+        .nav-menu {
             display: flex;
-            gap: 24px;
             list-style: none;
+            gap: 24px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
-        .nav-links a:hover {
+        .nav-menu a {
+            color: var(--dark-soft);
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
             color: var(--primary);
-            transition: 0.2s;
         }
 
-        /* Breaking News Ticker */
-        .trending-bar {
+        .search-box {
+            position: relative;
+            width: 240px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.88rem;
+            background: #f1f5f9;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Breaking Ticker */
+        .ticker-wrap {
             background: var(--dark);
             color: #fff;
             padding: 10px 0;
             font-size: 0.88rem;
         }
 
-        .trending-flex {
+        .ticker-inner {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             overflow: hidden;
         }
 
-        .badge-hot {
+        .ticker-tag {
             background: var(--primary);
             color: #fff;
             padding: 3px 10px;
             border-radius: 4px;
             font-weight: 700;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
             white-space: nowrap;
         }
 
-        /* Hero Section (Featured Post) */
-        .hero-section {
-            padding: 30px 0;
+        .ticker-link {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #f1f5f9;
+        }
+
+        .ticker-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 28px 0 10px;
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: 1.85fr 1.15fr;
             gap: 24px;
         }
 
-        .hero-main {
+        .hero-feature {
             position: relative;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            height: 440px;
+            height: 450px;
             display: flex;
             align-items: flex-end;
-            background: #1e293b;
+            background: var(--dark);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
 
-        .hero-main img {
+        .hero-feature img {
             position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            transition: transform 0.45s ease;
         }
 
-        .hero-main:hover img {
+        .hero-feature:hover img {
             transform: scale(1.04);
         }
 
-        .hero-overlay {
+        .hero-content {
             position: relative;
             z-index: 2;
             width: 100%;
-            padding: 30px;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 15%, transparent 100%);
+            padding: 32px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.96) 18%, rgba(15, 23, 42, 0.4) 65%, transparent 100%);
             color: #fff;
         }
 
-        .cat-pill {
+        .pill {
             display: inline-block;
             background: var(--primary);
             color: #fff;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 50px;
             margin-bottom: 12px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
-        .hero-overlay h1 {
-            font-size: 1.9rem;
+        .hero-content h1 {
+            font-size: 1.95rem;
             line-height: 1.25;
             margin-bottom: 10px;
         }
 
-        .meta-info {
-            font-size: 0.85rem;
-            color: #cbd5e1;
+        .hero-content h1 a:hover {
+            color: #fda4af;
         }
 
-        /* Hero Side Cards */
-        .hero-side {
+        .meta {
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Side Hero Stack */
+        .hero-stack {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
-        .side-card {
+        .stack-card {
             background: var(--bg-card);
-            border-radius: 12px;
-            padding: 16px;
             border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
             display: flex;
             gap: 14px;
             align-items: center;
-            transition: 0.2s;
+            transition: all 0.2s ease;
         }
 
-        .side-card:hover {
+        .stack-card:hover {
             border-color: var(--primary);
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
         }
 
-        .side-card img {
-            width: 95px;
-            height: 95px;
+        .stack-card img {
+            width: 104px;
+            height: 104px;
             border-radius: 10px;
             object-fit: cover;
             flex-shrink: 0;
         }
 
-        .side-card h3 {
-            font-size: 1rem;
-            line-height: 1.35;
+        .cat-label {
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stack-card h3 {
+            font-size: 0.98rem;
+            line-height: 1.38;
             margin-bottom: 6px;
         }
 
-        /* Ad Banner Placeholder (Ready for AdSense / Native Ads) */
-        .ad-slot {
+        .stack-card h3 a:hover {
+            color: var(--primary);
+        }
+
+        .time-stamp {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Ad Container */
+        .ad-wrapper {
+            margin: 26px 0;
+            text-align: center;
+        }
+
+        .ad-box {
             background: #f1f5f9;
             border: 1px dashed #cbd5e1;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            margin: 25px 0;
+            border-radius: 12px;
+            padding: 18px;
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
         }
 
-        /* Main Feed & Sidebar */
-        .content-layout {
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--dark-soft);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Main Layout */
+        .main-grid {
             display: grid;
-            grid-template-columns: 2.2fr 1fr;
+            grid-template-columns: 2.15fr 1fr;
             gap: 32px;
-            margin-top: 20px;
-            margin-bottom: 60px;
+            margin-bottom: 64px;
         }
 
-        .section-header {
+        .section-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
             border-bottom: 2px solid var(--border);
             padding-bottom: 10px;
+            margin-bottom: 22px;
         }
 
-        .section-header h2 {
-            font-size: 1.4rem;
+        .section-title h2 {
+            font-size: 1.38rem;
             position: relative;
         }
 
-        .section-header h2::after {
+        .section-title h2::after {
             content: '';
             position: absolute;
             bottom: -12px;
             left: 0;
-            width: 60px;
+            width: 55px;
             height: 3px;
             background: var(--primary);
         }
 
-        .articles-grid {
+        .posts-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 24px;
         }
 
-        .article-card {
+        .post-card {
             background: var(--bg-card);
-            border-radius: 14px;
-            overflow: hidden;
             border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transition: all 0.25s ease;
         }
 
-        .article-card:hover {
+        .post-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.07);
         }
 
-        .card-thumb {
-            height: 200px;
+        .post-thumb {
             width: 100%;
+            height: 205px;
             object-fit: cover;
         }
 
-        .card-body {
+        .post-body {
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .card-cat {
-            color: var(--primary);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .card-title {
-            font-size: 1.15rem;
-            margin: 8px 0 10px;
+        .post-title {
+            font-size: 1.12rem;
             line-height: 1.4;
+            margin: 6px 0 10px;
         }
 
-        .card-title a:hover {
+        .post-title a:hover {
             color: var(--primary);
         }
 
-        .card-excerpt {
+        .post-desc {
             font-size: 0.9rem;
             color: var(--text-muted);
-            margin-bottom: 15px;
+            margin-bottom: 16px;
+            flex: 1;
         }
 
-        .card-footer {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+        .post-footer {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid #f1f5f9;
+            padding-top: 12px;
         }
 
-        /* Sidebar Trending List */
-        .sidebar-box {
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .widget {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: var(--radius);
             padding: 24px;
             margin-bottom: 24px;
         }
 
-        .trending-item {
+        .rank-list {
             display: flex;
-            gap: 15px;
+            flex-direction: column;
+        }
+
+        .rank-item {
+            display: flex;
+            gap: 14px;
             padding: 14px 0;
             border-bottom: 1px solid var(--border);
             align-items: flex-start;
         }
 
-        .trending-item:last-child {
+        .rank-item:last-child {
             border-bottom: none;
             padding-bottom: 0;
         }
 
-        .rank-num {
+        .rank-number {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 800;
             color: #cbd5e1;
             line-height: 1;
+            min-width: 28px;
         }
 
-        .trending-item:hover .rank-num {
+        .rank-item:hover .rank-number {
             color: var(--primary);
         }
 
-        .trending-item h4 {
+        .rank-item h4 {
             font-size: 0.95rem;
-            line-height: 1.4;
+            line-height: 1.42;
+            margin-bottom: 4px;
+        }
+
+        .rank-item h4 a:hover {
+            color: var(--primary);
         }
 
         /* Footer */
         footer {
             background: var(--dark);
             color: #94a3b8;
-            padding: 50px 0 25px;
+            padding: 56px 0 28px;
         }
 
-        .footer-grid {
+        .footer-top {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
             gap: 40px;
-            margin-bottom: 35px;
+            margin-bottom: 40px;
         }
 
-        .footer-logo {
+        .footer-brand {
             color: #fff;
-            font-size: 1.6rem;
+            font-size: 1.65rem;
             font-weight: 800;
-            margin-bottom: 12px;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
         }
 
-        .footer-links {
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
             list-style: none;
         }
 
-        .footer-links li {
+        .footer-col li {
             margin-bottom: 10px;
             font-size: 0.9rem;
         }
 
-        .footer-links a:hover {
+        .footer-col a:hover {
             color: #fff;
         }
 
-        .copyright {
+        .footer-bottom {
             border-top: 1px solid #1e293b;
-            padding-top: 20px;
+            padding-top: 22px;
             text-align: center;
             font-size: 0.85rem;
         }
 
         /* Responsive */
-        @media (max-width: 900px) {
-            .hero-grid, .content-layout, .footer-grid {
+        @media (max-width: 960px) {
+            .hero-grid, .main-grid, .footer-top {
                 grid-template-columns: 1fr;
             }
-            .nav-links {
+            .nav-menu {
                 display: none;
+            }
+            .search-box {
+                width: 190px;
             }
         }
 
-        @media (max-width: 600px) {
-            .articles-grid {
+        @media (max-width: 640px) {
+            .posts-grid {
                 grid-template-columns: 1fr;
             }
-            .hero-main {
+            .hero-feature {
                 height: 360px;
             }
-            .hero-overlay h1 {
-                font-size: 1.4rem;
+            .hero-content {
+                padding: 22px;
+            }
+            .hero-content h1 {
+                font-size: 1.45rem;
             }
         }
     </style>
@@ -437,139 +605,161 @@
 
     <!-- Header -->
     <header>
-        <div class="container nav-wrapper">
-            <a href="/" class="logo">GO<span>3</span>NEWS</a>
-            <ul class="nav-links">
-                <li><a href="#trending">Trending</a></li>
-                <li><a href="#viral">Viral Stories</a></li>
-                <li><a href="#entertainment">Entertainment</a></li>
-                <li><a href="#tech">Tech & AI</a></li>
-                <li><a href="#lifestyle">Lifestyle</a></li>
+        <div class="container nav-bar">
+            <a href="https://veladrama.online/" class="brand-logo">
+                VELA<span style="color: var(--primary);">DRAMA</span>
+                <span class="brand-badge">Live</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a class="active" data-filter="all">Home</a></li>
+                <li><a data-filter="viral">Viral</a></li>
+                <li><a data-filter="entertainment">Entertainment</a></li>
+                <li><a data-filter="tech">Tech & AI</a></li>
+                <li><a data-filter="lifestyle">Lifestyle</a></li>
             </ul>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search trending stories...">
+            </div>
         </div>
     </header>
 
-    <!-- Breaking / Viral Ticker -->
-    <div class="trending-bar">
-        <div class="container trending-flex">
-            <span class="badge-hot">🔥 Viral Now</span>
-            <a href="#">Why Everyone on Social Media Is Talking About This Weekend's Surprise Announcement →</a>
+    <!-- Breaking News Ticker -->
+    <div class="ticker-wrap">
+        <div class="container ticker-inner">
+            <span class="ticker-tag">🔥 Trending Now</span>
+            <a href="#latest" class="ticker-link">The Viral Story Breaking the Internet Today — Full Breakdown & Reactions →</a>
         </div>
     </div>
 
     <!-- Hero Featured Section -->
-    <section class="hero-section">
+    <section class="hero">
         <div class="container">
             <div class="hero-grid">
-                <!-- Main Hero Article -->
-                <article class="hero-main">
-                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80" alt="Trending News">
-                    <div class="hero-overlay">
-                        <span class="cat-pill">Top Story</span>
-                        <h1><a href="#">The Viral Shift Changing How Millions Consume Daily News in 2026</a></h1>
-                        <div class="meta-info">By Editorial Team • 5 min read • 14.2K Views</div>
-                    </div>
-                </article>
-
-                <!-- Side Hero Articles -->
-                <div class="hero-side">
-                    <article class="side-card">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=300&q=80" alt="Tech">
-                        <div>
-                            <span class="card-cat">Tech</span>
-                            <h3><a href="#">5 Hidden Smartphone Settings That Instantly Double Battery Life</a></h3>
-                            <span class="card-footer">2 hours ago</span>
-                        </div>
-                    </article>
-
-                    <article class="side-card">
-                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=300&q=80" alt="Entertainment">
-                        <div>
-                            <span class="card-cat">Entertainment</span>
-                            <h3><a href="#">Fans Spot Hidden Easter Egg in Season Finale That Changes Everything</a></h3>
-                            <span class="card-footer">4 hours ago</span>
-                        </div>
-                    </article>
-
-                    <article class="side-card">
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=300&q=80" alt="Finance">
-                        <div>
-                            <span class="card-cat">Money & Hacks</span>
-                            <h3><a href="#">Why Smart Travelers Are Booking Flights on This Exact Day of the Week</a></h3>
-                            <span class="card-footer">6 hours ago</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Ad Container (ضع كود الإعلانات هنا لاحقاً) -->
-            <div class="ad-slot">
-                Advertisement Space (Responsive Banner - Ready for AdSense / Native Ads)
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content & Trending Sidebar -->
-    <main class="container content-layout" id="trending">
-        <!-- Latest Trending Grid -->
-        <div>
-            <div class="section-header">
-                <h2>Latest Trending Articles</h2>
-            </div>
-
-            <div class="articles-grid">
-                <!-- Card 1 -->
-                <article class="article-card">
-                    <img class="card-thumb" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80" alt="Social Media">
-                    <div class="card-body">
-                        <span class="card-cat">Viral</span>
-                        <h3 class="card-title"><a href="#">This 30-Second Morning Habit Is Taking Over TikTok — Does It Actually Work?</a></h3>
-                        <p class="card-excerpt">Experts weigh in on the latest wellness trend racking up millions of views worldwide.</p>
-                        <div class="card-footer">
+                <!-- Main Hero Card -->
+                <article class="hero-feature">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1100&q=80" alt="Trending News">
+                    <div class="hero-content">
+                        <span class="pill">Editor's Pick</span>
+                        <h1><a href="#">Inside the Viral Trend Reshaping Entertainment & Social Media in 2026</a></h1>
+                        <div class="meta">
+                            <span>By VelaDrama Desk</span>
+                            <span>•</span>
                             <span>Nov 27, 2026</span>
-                            <span>4 min read</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card 2 -->
-                <article class="article-card">
-                    <img class="card-thumb" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Economy">
-                    <div class="card-body">
-                        <span class="card-cat">Smart Living</span>
-                        <h3 class="card-title"><a href="#">10 Everyday Subscriptions People Forget to Cancel That Cost Thousands</a></h3>
-                        <p class="card-excerpt">A quick audit of your bank statement could put hundreds of dollars back into your pocket today.</p>
-                        <div class="card-footer">
-                            <span>Nov 27, 2026</span>
-                            <span>6 min read</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card 3 -->
-                <article class="article-card">
-                    <img class="card-thumb" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80" alt="Movies">
-                    <div class="card-body">
-                        <span class="card-cat">Entertainment</span>
-                        <h3 class="card-title"><a href="#">The Most Anticipated Releases Coming to Streaming Platforms Next Month</a></h3>
-                        <p class="card-excerpt">From blockbuster thrillers to viral documentaries, here is everything hitting your screen soon.</p>
-                        <div class="card-footer">
-                            <span>Nov 26, 2026</span>
+                            <span>•</span>
                             <span>5 min read</span>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 4 -->
-                <article class="article-card">
-                    <img class="card-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="AI">
-                    <div class="card-body">
-                        <span class="card-cat">Tech & AI</span>
-                        <h3 class="card-title"><a href="#">7 Free AI Tools That Save Hours of Work Every Single Week</a></h3>
-                        <p class="card-excerpt">Boost your daily productivity with these underrated tools anyone can use right from their browser.</p>
-                        <div class="card-footer">
+                <!-- Right Side Stack -->
+                <div class="hero-stack">
+                    <article class="stack-card">
+                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=320&q=80" alt="Drama & TV">
+                        <div>
+                            <span class="cat-label">Entertainment</span>
+                            <h3><a href="#">Fans Spot Hidden Detail in Latest Finale That Nobody Noticed at First</a></h3>
+                            <span class="time-stamp">2 hours ago</span>
+                        </div>
+                    </article>
+
+                    <article class="stack-card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&q=80" alt="Tech">
+                        <div>
+                            <span class="cat-label">Tech & AI</span>
+                            <h3><a href="#">5 Hidden Phone Settings That Instantly Boost Speed and Battery Life</a></h3>
+                            <span class="time-stamp">4 hours ago</span>
+                        </div>
+                    </article>
+
+                    <article class="stack-card">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=320&q=80" alt="Smart Living">
+                        <div>
+                            <span class="cat-label">Lifestyle</span>
+                            <h3><a href="#">Why Smart Travelers Never Book Flights Without Checking This Trick First</a></h3>
+                            <span class="time-stamp">6 hours ago</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Top Ad Slot -->
+            <div class="ad-wrapper">
+                <div class="ad-box">
+                    Advertisement Space — Top Leaderboard (728x90 / Responsive)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container main-grid" id="latest">
+        <div>
+            <div class="section-title">
+                <h2>Latest Trending Stories</h2>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Stories</button>
+                <button class="filter-btn" data-filter="viral">Viral</button>
+                <button class="filter-btn" data-filter="entertainment">Entertainment</button>
+                <button class="filter-btn" data-filter="tech">Tech & AI</button>
+                <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="posts-grid" id="postsGrid">
+                <article class="post-card" data-category="viral">
+                    <img class="post-thumb" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=650&q=80" alt="Viral Trend">
+                    <div class="post-body">
+                        <span class="cat-label">Viral</span>
+                        <h3 class="post-title"><a href="#">This 30-Second Morning Habit Is Taking Over Social Media — Does It Work?</a></h3>
+                        <p class="post-desc">Millions are trying this simple daily routine, and experts finally reveal what actually happens.</p>
+                        <div class="post-footer">
+                            <span>Nov 27, 2026</span>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card" data-category="entertainment">
+                    <img class="post-thumb" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=650&q=80" alt="Streaming">
+                    <div class="post-body">
+                        <span class="cat-label">Entertainment</span>
+                        <h3 class="post-title"><a href="#">Top 8 Must-Watch Series & Movies Breaking Streaming Records This Week</a></h3>
+                        <p class="post-desc">From gripping drama twists to viral documentaries, here is what everyone is watching right now.</p>
+                        <div class="post-footer">
+                            <span>Nov 27, 2026</span>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card" data-category="tech">
+                    <img class="post-thumb" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=650&q=80" alt="AI Tools">
+                    <div class="post-body">
+                        <span class="cat-label">Tech & AI</span>
+                        <h3 class="post-title"><a href="#">7 Free AI Tools That Save Hours of Everyday Work Without Any Subscription</a></h3>
+                        <p class="post-desc">Discover practical, browser-based AI tools that automate writing, design, and research in seconds.</p>
+                        <div class="post-footer">
                             <span>Nov 26, 2026</span>
-                            <span>7 min read</span>
+                            <a href="#" class="read-more">Read Story →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card" data-category="lifestyle">
+                    <img class="post-thumb" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=650&q=80" alt="Smart Money">
+                    <div class="post-body">
+                        <span class="cat-label">Lifestyle</span>
+                        <h3 class="post-title"><a href="#">10 Everyday Subscriptions People Forget to Cancel That Drain Hundreds</a></h3>
+                        <p class="post-desc">A 3-minute check on your phone could immediately save you money before the new month starts.</p>
+                        <div class="post-footer">
+                            <span>Nov 26, 2026</span>
+                            <a href="#" class="read-more">Read Story →</a>
                         </div>
                     </div>
                 </article>
@@ -578,42 +768,44 @@
 
         <!-- Sidebar -->
         <aside>
-            <div class="sidebar-box">
-                <div class="section-header">
-                    <h2>Most Read Today</h2>
+            <div class="widget">
+                <div class="section-title">
+                    <h2>Most Popular</h2>
                 </div>
-
-                <div class="trending-item">
-                    <span class="rank-num">01</span>
-                    <div>
-                        <h4><a href="#">What Happens to Your Body When You Walk 10,000 Steps Every Day for a Month</a></h4>
+                <div class="rank-list">
+                    <div class="rank-item">
+                        <span class="rank-number">01</span>
+                        <div>
+                            <h4><a href="#">What Happens to Your Body When You Walk 10,000 Steps Every Day</a></h4>
+                            <span class="time-stamp">18.4K reads</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="trending-item">
-                    <span class="rank-num">02</span>
-                    <div>
-                        <h4><a href="#">The Internet Can't Stop Debating This Optical Illusion Photo</a></h4>
+                    <div class="rank-item">
+                        <span class="rank-number">02</span>
+                        <div>
+                            <h4><a href="#">The Optical Illusion Photo Dividing the Entire Internet Today</a></h4>
+                            <span class="time-stamp">14.1K reads</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="trending-item">
-                    <span class="rank-num">03</span>
-                    <div>
-                        <h4><a href="#">Top 8 Underrated Travel Destinations Trending Right Now</a></h4>
+                    <div class="rank-item">
+                        <span class="rank-number">03</span>
+                        <div>
+                            <h4><a href="#">Why Vintage Digital Cameras Are Back in High Demand</a></h4>
+                            <span class="time-stamp">11.9K reads</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="trending-item">
-                    <span class="rank-num">04</span>
-                    <div>
-                        <h4><a href="#">Why Vintage Cameras Are Making a Massive Comeback Among Gen Z</a></h4>
+                    <div class="rank-item">
+                        <span class="rank-number">04</span>
+                        <div>
+                            <h4><a href="#">8 Underrated Travel Spots Going Viral for Budget Travelers</a></h4>
+                            <span class="time-stamp">9.7K reads</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sidebar Ad Box -->
-            <div class="ad-slot" style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+            <!-- Sidebar Ad Slot -->
+            <div class="ad-box" style="min-height: 260px; display: flex; align-items: center; justify-content: center;">
                 Sidebar Ad (300x250)
             </div>
         </aside>
@@ -622,35 +814,71 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-grid">
+            <div class="footer-top">
                 <div>
-                    <a href="/" class="footer-logo">GO<span style="color: var(--primary);">3</span>NEWS</a>
-                    <p style="font-size: 0.9rem; max-width: 360px;">Your daily source for trending stories, viral moments, entertainment, and smart lifestyle insights.</p>
+                    <a href="https://veladrama.online/" class="footer-brand">
+                        VELA<span style="color: var(--primary);">DRAMA</span>
+                    </a>
+                    <p style="font-size: 0.9rem; max-width: 380px;">Your daily destination for trending stories, viral entertainment, tech insights, and smart lifestyle guides.</p>
                 </div>
-                <div>
-                    <h4 style="color: #fff; margin-bottom: 15px;">Categories</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Trending News</a></li>
-                        <li><a href="#">Entertainment</a></li>
-                        <li><a href="#">Tech & AI</a></li>
-                        <li><a href="#">Lifestyle</a></li>
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <ul>
+                        <li><a href="#latest">Trending News</a></li>
+                        <li><a href="#latest">Viral Stories</a></li>
+                        <li><a href="#latest">Entertainment</a></li>
+                        <li><a href="#latest">Tech & AI</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4 style="color: #fff; margin-bottom: 15px;">Legal & Info</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">About Us</a></li>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About VelaDrama</a></li>
                         <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Terms of Use</a></li>
                         <li><a href="#">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                &copy; 2026 Go3News.com — All Rights Reserved.
+            <div class="footer-bottom">
+                &copy; 2026 VelaDrama.online — All Rights Reserved.
             </div>
         </div>
     </footer>
+
+    <!-- Instant Filter & Search Script -->
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn, .nav-menu a');
+        const postCards = document.querySelectorAll('.post-card');
+        const searchInput = document.getElementById('searchInput');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-filter');
+                if (!category) return;
+
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                const matchingBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+                if (matchingBtn) matchingBtn.classList.add('active');
+
+                postCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            postCards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(term) ? 'flex' : 'none';
+            });
+        });
+    </script>
 
 </body>
 </html>
